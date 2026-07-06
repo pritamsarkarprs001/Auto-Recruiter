@@ -1,0 +1,52 @@
+# ============================================================
+# AutoRecruiter - Python Dependencies
+# ============================================================
+# Install with:  pip install -r requirements.txt
+#
+# NOTE FOR BEGINNERS:
+# - This file lists every Python library the project needs.
+# - "pip" is Python's package installer (comes with Python).
+# - You do NOT need to install these one by one — pip reads
+#   this whole file and installs everything automatically.
+# ============================================================
+
+# --- Core app / UI ---
+streamlit==1.38.0            # The web UI framework (runs in your browser, 100% local)
+pandas==2.2.2                # Data tables (used for the ranking table, CSV/Excel export)
+pydantic==2.8.2              # Data validation -> forces LLM output into clean structured JSON
+
+# --- Resume file reading ---
+pdfplumber==0.11.4           # Extract text from normal (text-based) PDF resumes
+python-docx==1.1.2           # Read .docx (Word) resumes
+pytesseract==0.3.13          # OCR engine wrapper -> reads text from scanned/image resumes
+pdf2image==1.17.0            # Converts scanned PDF pages into images for OCR
+Pillow==10.4.0                # Image handling (used by OCR + image resumes)
+unstructured==0.15.0         # Fallback universal document parser (handles messy files)
+
+# --- AI / Embeddings / Local LLM ---
+ollama==0.3.3                 # Python client to talk to your local Ollama LLM server
+sentence-transformers==3.0.1  # Turns text into vectors for semantic similarity matching
+torch==2.4.0                  # Required backend for sentence-transformers (CPU is fine)
+
+# --- Vector database (semantic candidate search) ---
+chromadb==0.5.15               # Local vector database, stores resume embeddings for search
+
+# --- Traditional database ---
+# sqlite3 is built into Python already -> no install needed!
+
+# --- Export features ---
+openpyxl==3.1.5               # Enables pandas to export .xlsx Excel files
+fpdf2==2.7.9                  # Generates simple PDF shortlist/summary reports
+
+# NOTE: CrewAI (optional agentic feature, Section 6) is intentionally NOT
+# listed here. Its dependencies (embedchain, langchain, etc.) conflict with
+# some versions of the core libraries above, which used to break this
+# entire install. Install it separately, ONLY when you reach Section 6:
+#     pip install -r requirements-agentic.txt
+
+# --- Utilities ---
+python-dotenv==1.0.1           # Loads settings from a .env file (keeps config out of code)
+loguru==0.7.2                   # Friendly, readable logging (better error messages for beginners)
+
+
+rapidfuzz==3.9.6               # Fuzzy string matching, e.g. matches "React.js" with "ReactJS" as the same skill

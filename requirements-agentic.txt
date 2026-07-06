@@ -1,0 +1,27 @@
+# ============================================================
+# OPTIONAL: Agentic features (CrewAI) — Section 6 only
+# ============================================================
+# Beginner note: Only install this once you reach Section 6 of the
+# tutorial (multi-agent orchestration). It's kept separate from the
+# main requirements.txt because CrewAI pulls in heavy dependencies
+# (langchain, embedchain) that can conflict with pinned versions in
+# the core app if installed together.
+#
+# Install with:
+#   pip install -r requirements-agentic.txt
+#
+# If you don't care about the CrewAI multi-agent demo, you can
+# skip this file entirely — the core app (parsing, matching, UI,
+# database) works fully without it.
+#
+# CRITICAL PIN: crewai requires an older "regex" library, but
+# installing it can silently upgrade "transformers" (a dependency of
+# sentence-transformers, used by matcher.py) to a version that needs a
+# NEWER regex than crewai allows — breaking matcher.py's semantic
+# similarity feature. Pinning transformers below prevents this.
+# Verified working combination: transformers<4.45 + crewai 0.51.1.
+# ============================================================
+
+crewai==0.51.1
+langchain-community==0.2.16
+transformers<4.45

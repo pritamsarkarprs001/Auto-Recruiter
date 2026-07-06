@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Environment secrets/config
+.env
+
+# App data (resumes, database, exports are personal/local — don't commit them)
+data/resumes/*
+data/exports/*
+data/chroma_db/*
+data/*.db
+!data/resumes/.gitkeep
+!data/exports/.gitkeep
+!data/chroma_db/.gitkeep
+
+# Logs
+logs/*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
